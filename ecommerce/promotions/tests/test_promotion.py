@@ -1,0 +1,7 @@
+from ecommerce.promotions.models import Promotion
+
+def test_single_promotion(promotion_multi_variant):
+    get_promotion = promotion_multi_variant
+    new_promotion = Promotion.objects.all().first()
+    assert new_promotion.id == get_promotion.id 
+    assert new_promotion.coupon.coupon_code == get_promotion.coupon.coupon_code
